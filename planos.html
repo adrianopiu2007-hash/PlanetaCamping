@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-br">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planos de Publicidade | Diário de Camping</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+body { font-family: 'Inter', sans-serif; background-color: #ffffff; }
+.font-black { font-weight: 900; }
+.text-orange-500 { color: #f97316; }
+.bg-orange-500 { background-color: #f97316; }
+.shadow-premium { shadow: 0 25px 50px -12px rgba(249, 115, 22, 0.1); }
+</style>
+ </head>
+ <body class="text-[#333333]">
+  <div id="modal-cadastro" class="fixed inset-0 bg-black/80 z-[100] hidden flex items-center justify-center p-4 backdrop-blur-sm">
+   <div class="bg-white rounded-[40px] p-10 w-full max-w-md shadow-2xl relative border border-gray-100">
+    <button onclick="fecharModal()" class="absolute top-6 right-6 text-gray-400 hover:text-orange-500 transition"><i class="fas fa-times text-xl"></i></button>
+    <div class="text-center mb-8">
+     <div class="w-16 h-16 bg-orange-50 text-orange-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <i class="fas fa-user-plus text-3xl"></i>
+     </div>
+     <h3 class="text-3xl font-black uppercase italic tracking-tighter text-[#333333]">Criar sua Conta</h3>
+     <p id="label-plano" class="text-[10px] font-black text-orange-500 uppercase tracking-widest mt-2"></p>
+     <input type="hidden" id="plano-id-final"> <input type="hidden" id="plano-nome-final">
+    </div>
+    <div class="space-y-4">
+     <input type="email" id="reg-email" placeholder="SEU MELHOR E-MAIL" class="w-full p-4 rounded-2xl bg-gray-50 border border-gray-100 outline-none focus:border-orange-500 text-xs font-bold uppercase tracking-wider"> <input 
+type="password" 
+id="reg-pass" 
+placeholder="SENHA (mín. 8 caracteres com letras e números)" 
+class="w-full p-4 rounded-2xl bg-gray-50 border border-gray-100 outline-none focus:border-orange-500 text-xs font-bold uppercase tracking-wider">
+     <button id="btnCriarConta" class="w-full bg-[#333333] text-white py-5 rounded-2xl font-black hover:bg-orange-500 transition-all uppercase shadow-lg tracking-widest text-xs">Criar Conta e Prosseguir</button>
+    </div>
+   </div>
+  </div>
+  <div id="header-placeholder"></div>
+  <header class="bg-[#e7e7e7] py-10 px-6 md:px-12 border-b-4 border-orange-500">
+   <div class="max-w-7xl mx-auto">
+    <div class="border-l-8 border-orange-500 pl-6">
+     <h2 class="text-6xl font-black uppercase italic tracking-tighter leading-none mb-2 text-gray-800">Destaque seu
+      <br>
+      <span class="text-orange-500">camping</span></h2>
+     <p class="text-gray-400 font-bold uppercase text-[11px] tracking-[0.3em]">Apareça para milhares de campistas que buscam aventura todos os dias com autoridade raiz.</p>
+    </div>
+   </div>
+  </header>
+  <main class="max-w-7xl mx-auto py-24 px-6">
+   <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div class="bg-gray-50 rounded-[40px] p-10 border border-gray-100 flex flex-col shadow-sm hover:shadow-xl transition-all">
+     <h3 class="text-2xl font-black text-[#333333] mb-2 uppercase italic tracking-tighter">Básico</h3>
+     <div class="mb-8 flex items-baseline">
+      <span class="text-4xl font-black text-[#333333] tracking-tighter italic uppercase">R$ 0</span> <span class="text-gray-400 text-xs font-bold ml-1 uppercase">/mês</span>
+     </div>
+     <ul class="space-y-4 mb-10 flex-grow text-gray-500 text-xs font-bold uppercase tracking-wider">
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Listagem nos resultados</li>
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> 1 Foto de capa</li>
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Contato via WhatsApp</li>
+     </ul>
+     <button onclick="abrirModal('gratis','Básico')" class="w-full border-2 border-[#333333] text-[#333333] py-4 rounded-2xl font-black hover:bg-[#333333] hover:text-white transition-all uppercase text-[10px] tracking-[0.2em]">Cadastrar Grátis</button>
+    </div>
+    <div class="bg-white rounded-[40px] p-10 border-4 border-orange-500 flex flex-col transform md:scale-110 relative z-10 shadow-2xl">
+     <span class="absolute -top-5 left-1/2 -translate-x-1/2 bg-orange-500 text-white px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg"> Mais Vendido </span>
+     <h3 class="text-2xl font-black text-[#333333] mb-2 uppercase italic tracking-tighter">Destaque Mensal</h3>
+     <div class="mb-8 flex items-baseline">
+      <span class="text-5xl font-black text-orange-500 tracking-tighter italic uppercase">R$ 39</span> <span class="text-gray-400 text-xs font-bold ml-1 uppercase">/mês</span>
+     </div>
+     <ul class="space-y-4 mb-10 flex-grow text-[#333333] text-xs font-black uppercase tracking-wider">
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Topo dos resultados</li>
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Galeria completa</li>
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Selo Verificado</li>
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Suporte Prioritário</li>
+     </ul>
+     <button onclick="abrirModal('pago','Destaque Mensal')" class="w-full bg-orange-500 text-white py-5 rounded-2xl font-black text-xs hover:bg-[#333333] transition-all shadow-lg uppercase tracking-[0.2em]">Assinar Agora</button>
+    </div>
+    <div class="bg-gray-50 rounded-[40px] p-10 border border-gray-100 flex flex-col shadow-sm hover:shadow-xl transition-all">
+     <h3 class="text-2xl font-black text-[#333333] mb-2 uppercase italic tracking-tighter">Premium Anual</h3>
+     <div class="mb-8 flex items-baseline">
+      <span class="text-4xl font-black text-[#333333] tracking-tighter italic uppercase">R$ 299</span> <span class="text-gray-400 text-xs font-bold ml-1 uppercase">/ano</span>
+     </div>
+     <ul class="space-y-4 mb-10 flex-grow text-gray-500 text-xs font-bold uppercase tracking-wider">
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Benefícios Destaque</li>
+      <li class="flex items-center"><i class="fas fa-star text-orange-500 mr-3"></i> Link de Eventos</li>
+      <li class="flex items-center"><i class="fas fa-star text-orange-500 mr-3"></i> Banner na Home</li>
+      <li class="flex items-center"><i class="fas fa-check text-orange-500 mr-3"></i> Relatórios</li>
+     </ul>
+     <button onclick="abrirModal('pago','Premium Anual')" class="w-full border-2 border-[#333333] text-[#333333] py-4 rounded-2xl font-black hover:bg-[#333333] hover:text-white transition-all uppercase text-[10px] tracking-[0.2em]">Assinar Anual</button>
+    </div>
+   </div>
+  </main>
+  <div id="footer-placeholder"></div>
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyBb73ubcUHW6LXCeqsy5lHEAeNjX4_UxCg",
+authDomain: "campingbrasil-2b139.firebaseapp.com",
+projectId: "campingbrasil-2b139",
+storageBucket: "campingbrasil-2b139.firebasestorage.app",
+messagingSenderId: "750394857564",
+appId: "1:750394857564:web:0fe6b09045f1afef5a2e99"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// FOOTER
+fetch('footer.html')
+.then(r => r.text())
+.then(d => document.getElementById('footer-placeholder').innerHTML = d);
+
+
+// ABRIR MODAL
+window.abrirModal = async (idPlano, nomePlano) => {
+
+    // segurança: garante logout antes de novo cadastro
+    if (auth.currentUser) {
+        await signOut(auth);
+    }
+
+    document.getElementById('plano-id-final').value = idPlano;
+    document.getElementById('plano-nome-final').value = nomePlano;
+
+    document.getElementById('modal-cadastro').classList.remove('hidden');
+    document.getElementById('label-plano').innerText = "Assinando: " + nomePlano;
+};
+
+
+// FECHAR MODAL
+window.fecharModal = () => {
+    document.getElementById('modal-cadastro').classList.add('hidden');
+};
+
+
+// CRIAR CONTA
+document.getElementById('btnCriarConta').onclick = async () => {
+
+    const email = document.getElementById('reg-email').value.trim().toLowerCase();
+    const pass = document.getElementById('reg-pass').value;
+
+    const tipo = document.getElementById('plano-id-final').value;
+    const nome = document.getElementById('plano-nome-final').value;
+
+    const senhaForte = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+
+    if (!email || !senhaForte.test(pass)) {
+    return alert("A senha deve ter no mínimo 8 caracteres, com letras e números.");
+    }
+
+    const btn = document.getElementById('btnCriarConta');
+    btn.disabled = true;
+    btn.innerText = "PROCESSANDO...";
+
+    try {
+
+        // garante logout antes de criar (evita erro)
+        if (auth.currentUser) {
+            await signOut(auth);
+        }
+
+        const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+        const user = userCredential.user;
+
+        const statusFinal = (tipo === 'gratis') ? 'ativo' : 'pendente';
+
+        // 🔥 PADRONIZAÇÃO DO PLANO
+        const planoFormatado = nome.toLowerCase().trim();
+
+        // cria parceiro
+        await setDoc(doc(db, "parceiros", user.uid), {
+            uid: user.uid,
+            email: user.email,
+            plano: planoFormatado,
+            status: statusFinal,
+            criadoEm: serverTimestamp()
+        });
+
+        // cria camping
+        await setDoc(doc(db, "campings", user.uid), {
+            uid: user.uid,
+            emailDono: user.email,
+            plano: planoFormatado,
+            status: statusFinal,
+            prioridade: (tipo === "gratis") ? 3 : 1,
+            visualizacoes: 0,
+            cliquesWhats: 0,
+            publicado: false,
+            criadoEm: serverTimestamp()
+        });
+
+        // salva para checkout (caso pago)
+        localStorage.setItem("checkout_uid", user.uid);
+        localStorage.setItem("checkout_plano", planoFormatado);
+
+        // 🔥 REDIRECIONAMENTO FINAL
+        if (tipo === "gratis") {
+
+            await signOut(auth);
+
+            alert("Conta criada com sucesso! Faça login para continuar.");
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 800);
+
+        } else {
+
+            window.location.href = "checkout.html";
+
+        }
+
+    } catch (e) {
+
+        alert("Erro: " + e.message);
+
+        btn.disabled = false;
+        btn.innerText = "Criar Conta e Prosseguir";
+
+    }
+
+};
+
+
+// HEADER + MENU MOBILE
+fetch('header.html')
+.then(response => response.text())
+.then(data => {
+    document.getElementById('header-placeholder').innerHTML = data;
+
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+
+    if (btn && menu) {
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.classList.toggle('fa-bars');
+                icon.classList.toggle('fa-times');
+            }
+        });
+    }
+})
+.catch(error => console.error('Erro ao carregar o header:', error));
+
+</script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e6e788a4a11148acb41d8312a2dbe1b1&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+ </body>
+</html>

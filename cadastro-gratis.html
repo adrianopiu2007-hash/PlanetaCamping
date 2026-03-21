@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="pt-br">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Camping | CampingBrasil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ </head>
+ <body class="bg-gray-50 font-sans text-gray-800">
+  <div id="header-placeholder"></div>
+  <script>
+fetch('header.html')
+.then(r=>r.text())
+.then(d=>document.getElementById('header-placeholder').innerHTML=d);
+</script>
+  <header class="bg-[#f5f5f5] py-16 px-8 border-b-4 border-orange-500">
+   <div class="max-w-7xl mx-auto">
+    <div class="border-l-8 border-orange-500 pl-8">
+     <h1 class="text-6xl font-black uppercase italic tracking-tighter leading-none mb-4 text-gray-800">Cadastre seu
+      <br>
+      <span class="text-orange-500">Camping</span></h1>
+     <p class="text-gray-500 font-bold uppercase text-xs tracking-[0.3em]">Seu local pode aparecer gratuitamente no CampingBrasil</p>
+    </div>
+   </div>
+  </header>
+  <div class="max-w-7xl mx-auto px-6 mt-6 flex justify-between items-center">
+   <!-- 🔄 MUDAR PLANO -->
+   <a href="planos.html" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-bold uppercase text-xs tracking-widest shadow"> <i class="fas fa-arrow-up mr-2"></i> Mudar Plano </a> <!-- 🚪 LOGOUT -->
+   <button id="btnLogout" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl font-bold uppercase text-xs tracking-widest shadow"><i class="fas fa-sign-out-alt mr-2"></i> Sair</button>
+  </div>
+  <main class="max-w-7xl mx-auto py-16 px-6">
+   <form id="formCadastro" class="bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden">
+    <div class="p-10 border-b">
+     <div class="bg-orange-50 border border-orange-200 text-orange-700 p-4 rounded-xl text-sm mb-8">
+      <i class="fas fa-info-circle mr-2"></i> Seu cadastro será analisado antes da publicação para manter a qualidade do portal.
+     </div>
+     <h3 class="text-xl font-black text-orange-600 mb-8 flex items-center uppercase tracking-widest"><i class="fas fa-user mr-3"></i> Responsável</h3>
+     <div class="grid md:grid-cols-2 gap-6">
+      <input id="resp-nome" type="text" placeholder="Seu nome" class="p-4 border rounded-xl outline-none focus:border-orange-500"> <input id="resp-tel" type="text" placeholder="WhatsApp" class="p-4 border rounded-xl outline-none focus:border-orange-500">
+     </div>
+    </div>
+    <div class="p-10 border-b bg-gray-50">
+     <h3 class="text-xl font-black text-orange-600 mb-8 flex items-center uppercase tracking-widest"><i class="fas fa-map mr-3"></i> Sobre o Camping</h3>
+     <div class="space-y-6">
+      <input id="camp-nome" type="text" placeholder="Nome do Camping" class="w-full p-4 border rounded-xl outline-none focus:border-orange-500">
+      <div class="grid md:grid-cols-2 gap-6">
+       <input id="camp-cidade" type="text" placeholder="Cidade - Estado" class="p-4 border rounded-xl outline-none focus:border-orange-500"> <input id="camp-preco" type="text" placeholder="Valor médio da diária" class="p-4 border rounded-xl outline-none focus:border-orange-500">
+      </div>
+      <textarea id="camp-desc" rows="10" placeholder="Descreva o local..." class="w-full p-4 border rounded-xl outline-none focus:border-orange-500"></textarea>
+      <div class="mt-6">
+       <label class="block text-sm font-bold text-gray-600 mb-2 uppercase tracking-widest"> Foto do Camping </label> <input id="camp-img" type="file" accept="image/*" class="w-full p-3 border rounded-xl bg-gray-50">
+       <p class="text-xs text-gray-400 mt-2">Envie uma foto principal do local. Essa imagem aparecerá no card do portal.</p>
+       <img id="preview-img" class="mt-4 rounded-xl max-h-52 object-cover border hidden">
+      </div>
+     </div>
+    </div>
+    <div class="p-10">
+     <h3 class="text-xl font-black text-orange-600 mb-6 uppercase tracking-widest">Estrutura</h3>
+     <p class="text-xs text-gray-400 mt-2">Você pode escolher até 4 opções.</p>
+     <div class="grid md:grid-cols-4 gap-4 text-sm mt-8">
+      <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Wi-Fi"> <span>Wi-Fi</span></label> <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Banho Quente"> <span>Banho Quente</span></label> <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Pet Friendly"> <span>Pet Friendly</span></label> <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Energia 110/220v"> <span>Energia 110/220v</span></label> <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Alimentação"> <span>Alimentação</span></label> <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Equipamentos"> <span>Equipamentos</span></label> <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Cozinha"> <span>Cozinha</span></label> <label class="flex items-center space-x-3 text-sm font-bold text-gray-600"><input type="checkbox" class="est-check w-5 h-5 accent-orange-500" data-label="Piscina"> <span>Piscina</span></label>
+     </div>
+    </div>
+    <div class="p-10 bg-gray-100 text-center">
+     <button type="submit" class="bg-orange-500 hover:bg-orange-600 text-white px-14 py-5 rounded-2xl font-black uppercase tracking-widest text-lg shadow-lg">ENVIAR PARA ANÁLISE</button>
+    </div>
+   </form>
+  </main>
+  <div id="footer-placeholder"></div>
+  <script>
+fetch('footer.html')
+.then(r=>r.text())
+.then(d=>document.getElementById('footer-placeholder').innerHTML=d);
+</script>
+  <script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { 
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+import { 
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBb73ubcUHW6LXCeqsy5lHEAeNjX4_UxCg",
+    authDomain: "campingbrasil-2b139.firebaseapp.com",
+    projectId: "campingbrasil-2b139",
+    storageBucket: "campingbrasil-2b139.firebasestorage.app",
+    messagingSenderId: "750394857564",
+    appId: "1:750394857564:web:0fe6b09045f1afef5a2e99"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// =========================
+// 🔒 NORMALIZAR TEXTO
+// =========================
+function normalizar(texto){
+    return String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+// =========================
+// 🔐 PROTEÇÃO + CARREGAR
+// =========================
+onAuthStateChanged(auth, async (user) => {
+
+    if (!user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    try {
+
+        const parceiroSnap = await getDoc(doc(db, "parceiros", user.uid));
+
+        if (!parceiroSnap.exists()) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const plano = normalizar(parceiroSnap.data().plano);
+
+        if (!plano.includes("basico") && !plano.includes("gratuito")) {
+            window.location.href = "painel-parceiro.html";
+            return;
+        }
+
+        // 🔥 CARREGAR CAMPING
+        const campSnap = await getDoc(doc(db, "campings", user.uid));
+
+        if (campSnap.exists()) {
+
+            const c = campSnap.data();
+
+            document.getElementById("resp-nome").value = c.responsavel || "";
+            document.getElementById("resp-tel").value = c.telefone || "";
+            document.getElementById("camp-nome").value = c.nome || "";
+            document.getElementById("camp-cidade").value = c.cidade || "";
+            document.getElementById("camp-preco").value = c.preco || "";
+            document.getElementById("camp-desc").value = c.descricao || "";
+
+            // estrutura
+            if (c.estrutura) {
+                document.querySelectorAll(".est-check").forEach(el => {
+                    if (c.estrutura.includes(el.getAttribute("data-label"))) {
+                        el.checked = true;
+                    }
+                });
+            }
+
+            // 🔥 PREVIEW IMAGEM EXISTENTE
+            if (c.fotoPrincipal) {
+                const preview = document.getElementById("preview-img");
+                if (preview) {
+                    preview.src = c.fotoPrincipal;
+                    preview.classList.remove("hidden");
+                }
+            }
+
+        }
+
+    } catch (e) {
+        console.error(e);
+        window.location.href = "login.html";
+    }
+
+});
+
+// =========================
+// 🚀 FORMULÁRIO
+// =========================
+
+const form = document.getElementById("formCadastro");
+if (form) form.addEventListener("submit", enviarCadastro);
+
+async function enviarCadastro(e){
+
+    e.preventDefault();
+
+    try{
+
+        const user = auth.currentUser;
+
+        const nome = document.getElementById("resp-nome").value.trim();
+        const tel = document.getElementById("resp-tel").value.trim();
+        const camping = document.getElementById("camp-nome").value.trim();
+        const cidade = document.getElementById("camp-cidade").value.trim();
+        const preco = document.getElementById("camp-preco").value.trim();
+        const desc = document.getElementById("camp-desc").value.trim();
+        const imgFile = document.getElementById("camp-img").files[0];
+
+        const estrutura = Array.from(document.querySelectorAll(".est-check:checked"))
+            .map(el => el.getAttribute("data-label"));
+
+        if(!nome || !tel || !camping){
+            alert("Preencha os campos obrigatórios.");
+            return;
+        }
+
+        const palavras = desc.split(/\s+/).filter(Boolean);
+
+        if(palavras.length < 15){
+            alert("Descrição muito curta.");
+            return;
+        }
+
+        if(palavras.length > 100){
+            alert("Máximo de 100 palavras.");
+            return;
+        }
+
+        const telefoneLimpo = tel.replace(/\D/g,'');
+
+        if(telefoneLimpo.length < 10){
+            alert("Telefone inválido.");
+            return;
+        }
+
+        let imagemURL = "";
+
+        if(imgFile){
+
+            const body = new FormData();
+            body.append("image", imgFile);
+
+            const res = await fetch("https://api.imgbb.com/1/upload?key=b08d07d2091cf15cd38405e72dd72db3",{
+                method:"POST",
+                body
+            });
+
+            const json = await res.json();
+            imagemURL = json.data.url;
+
+        }
+
+        const docRef = doc(db,"campings", user.uid);
+        const snap = await getDoc(docRef);
+
+        if (snap.exists()) {
+
+            await updateDoc(docRef, {
+                responsavel: nome,
+                telefone: telefoneLimpo,
+                nome: camping,
+                cidade: cidade,
+                preco: preco,
+                descricao: desc,
+                estrutura: estrutura,
+                fotoPrincipal: imagemURL || snap.data().fotoPrincipal,
+            });
+
+            alert("Camping atualizado com sucesso!");
+
+        } else {
+
+            await setDoc(docRef, {
+                uid: user.uid,
+                responsavel: nome,
+                telefone: telefoneLimpo,
+                nome: camping,
+                cidade: cidade,
+                preco: preco,
+                descricao: desc,
+                estrutura: estrutura,
+                fotoPrincipal: imagemURL,
+
+                status: "pendente",
+                publicado: false,
+
+                visualizacoes: 0,
+                cliquesWhats: 0,
+
+                criadoEm: serverTimestamp()
+            });
+
+            alert("Cadastro enviado para análise!");
+
+        }
+
+    }catch(err){
+        alert("Erro ao salvar.");
+        console.error(err);
+    }
+
+}
+
+// =========================
+// 🖼️ PREVIEW NOVA IMAGEM
+// =========================
+
+const inputImg = document.getElementById("camp-img");
+
+if (inputImg){
+    inputImg.addEventListener("change", () => {
+
+        const file = inputImg.files[0];
+        if (!file) return;
+
+        const preview = document.getElementById("preview-img");
+
+        if (preview){
+            preview.src = URL.createObjectURL(file);
+            preview.classList.remove("hidden");
+        }
+
+    });
+}
+
+// =========================
+// 📱 MÁSCARAS
+// =========================
+
+const telInput = document.getElementById("resp-tel");
+
+if (telInput){
+telInput.addEventListener("input", function (e) {
+
+    let v = e.target.value.replace(/\D/g, "");
+
+    if (v.length > 11) v = v.slice(0, 11);
+
+    if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{0,4}).*/, "($1) $2-$3");
+    }
+    else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})/, "($1) $2");
+    }
+    else {
+        v = v.replace(/^(\d*)/, "($1");
+    }
+
+    e.target.value = v;
+});
+}
+
+const precoInput = document.getElementById("camp-preco");
+
+if (precoInput){
+precoInput.addEventListener("input", function(e){
+
+    let v = e.target.value.replace(/\D/g,"");
+
+    v = (v/100).toFixed(2) + "";
+    v = v.replace(".",",");
+    v = v.replace(/\B(?=(\d{3})+(?!\d))/g,".");
+
+    e.target.value = "R$ " + v;
+});
+}
+
+// =========================
+// 🚪 LOGOUT
+// =========================
+
+const btnLogout = document.getElementById("btnLogout");
+
+if (btnLogout){
+btnLogout.addEventListener("click", async () => {
+    await signOut(auth);
+    localStorage.clear();
+    window.location.href = "login.html";
+});
+}
+
+// =========================
+// 🔥 LIMITE 4 CHECKBOX
+// =========================
+
+document.querySelectorAll(".est-check").forEach(check => {
+
+    check.addEventListener("change", () => {
+
+        const selecionados = document.querySelectorAll(".est-check:checked");
+
+        if (selecionados.length > 4) {
+
+            check.checked = false;
+
+            const aviso = document.createElement("div");
+            aviso.innerText = "Máximo de 4 opções";
+            aviso.className = "fixed bottom-6 right-6 bg-red-500 text-white px-4 py-2 rounded-xl shadow-lg text-sm font-bold";
+
+            document.body.appendChild(aviso);
+
+            setTimeout(()=>aviso.remove(),2000);
+
+        }
+
+    });
+
+});
+
+</script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e6e788a4a11148acb41d8312a2dbe1b1&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e6e788a4a11148acb41d8312a2dbe1b1&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+ </body>
+</html>

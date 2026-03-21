@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="pt-br">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planeta Camping | Encontre sua próxima aventura</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    .hero-bg {
+        background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+        background-size: cover;
+        background-position: center;
+    }
+    .camp-card:hover { transform: translateY(-5px); transition: all 0.3s; }
+    .resumo-limite {
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        height: 5.5rem;
+    }
+
+    /* CARROSSEL DE CATEGORIAS (Sempre Flex) */
+    .category-carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        gap: 2rem;
+        padding: 1rem 0;
+    }
+    .category-carousel::-webkit-scrollbar { display: none; }
+    
+    .category-item {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s;
+        opacity: 0.6;
+        min-width: 90px;
+    }
+    .category-item:hover, .category-item.active {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+    .category-item i {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Centraliza no Desktop */
+    @media (min-width: 768px) {
+        .category-carousel {
+            justify-content: center;
+            gap: 3.5rem;
+        }
+    }
+
+    /* Estilos Mobile */
+    @media (max-width: 767px) {
+        .mobile-carousel {
+            display: flex !important;
+            overflow-x: auto !important;
+            scroll-snap-type: x mandatory;
+            gap: 1.25rem;
+            padding: 15px 20px 25px 20px !important; 
+            margin: -15px -20px -25px -20px !important;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .mobile-carousel::-webkit-scrollbar { display: none; }
+        .mobile-carousel > div { min-width: 92vw; scroll-snap-align: center; margin-bottom: 20px; }
+        
+        .mobile-view-all-card {
+            min-width: 65vw !important;
+            background: #f97316;
+            border-radius: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            scroll-snap-align: center;
+            margin-bottom: 20px;
+        }
+    }
+</style>
+ </head>
+ <body class="bg-gray-50 font-sans text-[#333333]">
+  <nav class="bg-white border-b-2 border-gray-50 p-5 sticky top-0 z-50">
+   <div class="max-w-7xl mx-auto flex justify-between items-center">
+    <h1 class="text-xl md:text-2xl font-black text-[#333333] italic tracking-tighter cursor-pointer flex items-center uppercase whitespace-nowrap" onclick="window.location.href='index.html'"><i class="fas fa-campground mr-2 text-[#f97316]"></i> Planeta <span class="text-[#f97316] ml-1">Camping</span></h1>
+    <div class="hidden lg:flex space-x-6 text-[#333333] font-black uppercase italic text-[10px] tracking-widest items-center">
+     <a href="index.html" class="hover:text-[#f97316] transition-colors">Explorar</a> <a href="categorias.html" class="hover:text-[#f97316] transition-colors">Categorias</a> <a href="dicas.html" class="hover:text-[#f97316] transition-colors">Dicas</a> <a href="essenciais.html" class="hover:text-[#f97316] transition-colors">Equipamentos</a> <a href="loja.html" class="hover:text-[#f97316] transition-colors">Loja</a> <a href="breve.html" class="hover:text-[#f97316] transition-colors">Aplicativo</a> <a href="planos.html" class="text-[#f97316] hover:text-[#333333] transition-colors border-b-2 border-[#f97316] pb-0.5">Anunciar</a>
+    </div>
+    <div class="flex items-center gap-3">
+     <button onclick="window.location.href='login.html'" class="hidden sm:flex bg-[#333333] text-white px-6 py-2.5 rounded-xl hover:bg-[#f97316] transition-all font-black text-[10px] uppercase tracking-[0.2em] shadow-lg shadow-gray-200 items-center"><i class="fas fa-user mr-2 text-[#f97316]"></i>Entrar</button>
+     <button id="mobile-menu-btn" class="lg:hidden text-[#333333] text-2xl p-2"><i class="fas fa-bars"></i></button>
+    </div>
+   </div>
+   <div id="mobile-menu" class="hidden lg:hidden flex flex-col space-y-4 pt-6 pb-4 border-t border-gray-50 mt-4 text-[#333333] font-black uppercase italic text-[11px] tracking-widest px-4">
+    <a href="index.html" class="hover:text-[#f97316]">Explorar</a> <a href="categorias.html" class="hover:text-[#f97316]">Categorias</a> <a href="dicas.html" class="hover:text-[#f97316]">Dicas</a> <a href="essenciais.html" class="hover:text-[#f97316]">Equipamentos</a> <a href="loja.html" class="hover:text-[#f97316]">Loja</a> <a href="aplicativo.html" class="hover:text-[#f97316]">Aplicativo</a> <a href="planos.html" class="text-[#f97316]">Anunciar</a>
+    <button onclick="window.location.href='login.html'" class="bg-[#333333] text-white w-full py-4 rounded-xl font-black text-[10px] uppercase tracking-[0.2em]"><i class="fas fa-user mr-2 text-[#f97316]"></i>Entrar no Painel</button>
+   </div>
+  </nav>
+  <header class="hero-bg h-[500px] flex items-center justify-center text-center text-white px-4">
+   <div>
+    <h2 class="text-4xl md:text-6xl font-bold mb-4 uppercase tracking-tighter">A natureza espera por você.</h2>
+    <p class="text-xl mb-8 opacity-90">Descubra os melhores campings e áreas de lazer da região.</p>
+    <div class="bg-white p-2 rounded-lg shadow-xl flex flex-col md:flex-row max-w-4xl mx-auto">
+     <input type="text" id="searchInput" placeholder="Para onde você quer ir?" class="p-3 text-[#333333] flex-grow outline-none border-b md:border-b-0 md:border-r border-gray-200">
+     <button id="btnFiltrar" class="bg-[#f97316] text-white px-8 py-3 rounded-md hover:bg-orange-600 transition font-bold uppercase tracking-wider text-sm">Buscar Campings</button>
+    </div>
+   </div>
+  </header>
+  <section class="bg-white border-b border-gray-100 shadow-sm sticky top-[72px] md:top-[80px] z-40">
+   <div class="max-w-7xl mx-auto px-6">
+    <div class="category-carousel" id="categoryCarousel">
+     <div class="category-item active" onclick="filtrarCategoria('Todos')">
+      <i class="fas fa-th-large text-[#333333]"></i> <span class="text-[9px] font-black uppercase tracking-widest text-[#333333]">Todos</span>
+      <div class="h-0.5 w-full bg-[#333333] mt-1"></div>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Estruturado')">
+      <i class="fas fa-caravan text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Estruturado</span>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Glamping')">
+      <i class="fas fa-campground text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Glamping</span>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Selvagem')">
+      <i class="fas fa-compass text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Selvagem</span>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Praia')">
+      <i class="fas fa-umbrella-beach text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Pé na Areia</span>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Cachoeira')">
+      <i class="fas fa-water text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Cachoeiras</span>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Montanha')">
+      <i class="fas fa-mountain text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Montanhas</span>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Pet Friendly')">
+      <i class="fas fa-dog text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Pet Friendly</span>
+     </div>
+     <div class="category-item" onclick="filtrarCategoria('Motorhome')">
+      <i class="fas fa-shuttle-van text-gray-400 hover:text-[#f97316]"></i> <span class="text-[9px] font-black uppercase tracking-widest">Motorhome</span>
+     </div>
+    </div>
+   </div>
+  </section>
+  <div class="container mx-auto mt-8 text-center px-4">
+   <div id="banner-container" class="relative overflow-hidden rounded-xl w-full h-[150px] md:h-auto md:aspect-[970/250]">
+    <span class="text-[10px] absolute top-2 left-2 uppercase font-black tracking-widest text-gray-400 z-10"> Publicidade </span>
+    <div id="banner-content" class="w-full h-full"></div>
+   </div>
+  </div>
+  <main class="container mx-auto py-12 px-4">
+   <section class="mb-16">
+    <div class="flex justify-between items-end mb-8">
+     <div>
+      <h3 class="text-3xl font-black text-[#333333] uppercase tracking-tighter">Destaques da Região</h3>
+      <p class="text-gray-500 text-sm">Os campings premium mais bem avaliados.</p>
+     </div>
+     <a href="lista-destinos.html" class="text-[#f97316] font-bold hover:underline text-sm hidden md:block">Ver todos →</a>
+    </div>
+    <div id="campingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-4 mobile-carousel"></div>
+    <div id="btn-more-destaques" class="hidden md:flex justify-center mt-8">
+     <a href="lista-destinos.html" class="border-2 border-[#f97316] text-[#f97316] px-10 py-2 rounded-full font-bold uppercase text-xs hover:bg-[#f97316] hover:text-white transition">Explorar todos os destaques</a>
+    </div>
+   </section>
+   <section class="mb-16">
+    <div class="flex justify-between items-end mb-8">
+     <div>
+      <h3 class="text-3xl font-black text-[#333333] uppercase tracking-tighter">Camping Estruturado</h3>
+      <p class="text-gray-500 text-sm">Conforto e infraestrutura completa.</p>
+     </div>
+     <a href="lista-destinos.html?cat=estruturado" class="text-[#f97316] font-bold hover:underline text-sm hidden md:block">Ver todos →</a>
+    </div>
+    <div id="gridEstruturado" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-4 mobile-carousel"></div>
+    <div id="btn-more-estruturado" class="hidden md:flex justify-center mt-8">
+     <a href="lista-destinos.html?cat=estruturado" class="border-2 border-[#f97316] text-[#f97316] px-10 py-2 rounded-full font-bold uppercase text-xs hover:bg-[#f97316] hover:text-white transition">Ver mais estruturados</a>
+    </div>
+   </section>
+   <section class="mb-16">
+    <div class="flex justify-between items-end mb-8">
+     <div>
+      <h3 class="text-3xl font-black text-[#333333] uppercase tracking-tighter">Camping Selvagem</h3>
+      <p class="text-gray-500 text-sm">Aventura e conexão total com a natureza.</p>
+     </div>
+     <a href="lista-destinos.html?cat=selvagem" class="text-[#f97316] font-bold hover:underline text-sm hidden md:block">Ver todos →</a>
+    </div>
+    <div id="gridSelvagem" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-4 mobile-carousel"></div>
+    <div id="btn-more-selvagem" class="hidden md:flex justify-center mt-8">
+     <a href="lista-destinos.html?cat=selvagem" class="border-2 border-[#f97316] text-[#f97316] px-10 py-2 rounded-full font-bold uppercase text-xs hover:bg-[#f97316] hover:text-white transition">Ver mais selvagens</a>
+    </div>
+   </section>
+   <section class="mb-16">
+    <div class="flex justify-between items-end mb-8">
+     <div>
+      <h3 class="text-3xl font-black text-[#333333] uppercase tracking-tighter">Explore Outros Destinos</h3>
+      <p class="text-gray-500 text-sm">Descubra novas aventuras a cada visita.</p>
+     </div>
+    </div>
+    <div id="gridTodos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 py-4 mobile-carousel"></div>
+    <div id="btn-more-todos" class="hidden md:flex justify-center mt-8">
+     <a href="lista-destinos.html" class="bg-[#f97316] text-white px-12 py-3 rounded-full font-bold uppercase text-sm shadow-lg hover:bg-orange-600 transition">Ver Lista Completa</a>
+    </div>
+   </section>
+  </main>
+  <footer class="bg-gray-100 text-[#333333] pt-16 pb-8">
+   <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-gray-200 pb-16">
+    <div class="space-y-4">
+     <div class="flex items-center gap-2">
+      <div class="w-8 h-8 bg-[#f97316] rounded-lg flex items-center justify-center text-white shadow-lg">
+       <i class="fas fa-campground text-sm"></i>
+      </div>
+      <span class="text-xl font-black uppercase italic tracking-tighter text-[#333333]"> Planeta <span class="text-[#f97316]">Camping</span> </span>
+     </div>
+     <p class="text-gray-500 text-sm font-medium leading-relaxed">O maior portal de campismo da região. Conectando pessoas à natureza desde 2026 com autoridade e conhecimento raiz.</p>
+    </div>
+    <div>
+     <h4 class="font-black mb-6 uppercase text-xs tracking-widest text-[#333333]">Links Úteis</h4>
+     <ul class="text-gray-500 space-y-2 text-sm">
+      <li><a href="sobre.html" class="hover:text-[#f97316] transition-all">Sobre nós</a></li>
+      <li><a href="termos.html" class="hover:text-[#f97316] transition-all">Termos de uso</a></li>
+      <li><a href="politica.html" class="hover:text-[#f97316] transition-all">Política de Privacidade</a></li>
+     </ul>
+    </div>
+    <div>
+     <h4 class="font-black mb-6 uppercase text-xs tracking-widest text-[#333333]">Para Donos de Camping</h4>
+     <ul class="text-gray-500 space-y-2 text-sm">
+      <li><a href="planos.html" class="hover:text-[#f97316] transition-all">Cadastrar Local</a></li>
+      <li><a href="planos.html" class="hover:text-[#f97316] transition-all">Planos de Publicidade</a></li>
+      <li><a href="contato.html" class="hover:text-[#f97316] transition-all">Contato</a></li>
+     </ul>
+    </div>
+    <div>
+     <h4 class="font-black mb-6 uppercase text-xs tracking-widest text-[#333333]">Newsletter</h4>
+     <form id="newsletter-form">
+      <div class="flex shadow-sm">
+       <input type="email" id="newsletter-email" placeholder="Seu e-mail" required class="p-3 rounded-l-xl text-gray-800 w-full outline-none text-sm font-medium bg-white border border-gray-200 focus:border-[#f97316] transition-all">
+       <button type="submit" id="newsletter-btn" class="bg-[#f97316] px-6 rounded-r-xl hover:bg-gray-800 transition-all font-black text-xs text-white uppercase tracking-widest">OK</button>
+      </div>
+      <div id="newsletter-msg" class="text-[10px] mt-2 font-bold uppercase min-h-[15px] text-[#f97316]"></div>
+     </form>
+    </div>
+   </div>
+   <div class="max-w-7xl mx-auto px-6 mt-8 text-center">
+    <p class="text-gray-400 text-[9px] uppercase font-black tracking-[0.2em] italic">© 2026 PLANETA CAMPING - TODOS OS DIREITOS RESERVADOS.</p>
+   </div>
+  </footer>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getFirestore, collection, getDocs, addDoc, serverTimestamp, query, where } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyBb73ubcUHW6LXCeqsy5lHEAeNjX4_UxCg",
+    authDomain: "campingbrasil-2b139.firebaseapp.com",
+    projectId: "campingbrasil-2b139",
+    storageBucket: "campingbrasil-2b139.firebasestorage.app",
+    messagingSenderId: "750394857564",
+    appId: "1:750394857564:web:0fe6b09045f1afef5a2e99"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const container = document.getElementById("banner-content");
+
+let banners = [];
+let indexAtual = 0;
+
+/* MENU MOBILE */
+const mobileBtn = document.getElementById('mobile-menu-btn');
+const mobileMenu = document.getElementById('mobile-menu');
+
+if(mobileBtn && mobileMenu){
+    mobileBtn.addEventListener('click',()=>{
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileBtn.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+}
+
+/* NEWSLETTER */
+const newsForm = document.getElementById('newsletter-form');
+
+if(newsForm){
+    newsForm.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+
+        const emailInput = document.getElementById('newsletter-email');
+        const msg = document.getElementById('newsletter-msg');
+        const btn = document.getElementById('newsletter-btn');
+
+        try{
+            btn.disabled = true;
+
+            const email = emailInput.value.trim().toLowerCase();
+
+            const q = query(collection(db,"newsletter"), where("email","==",email));
+            const snap = await getDocs(q);
+
+            if(!snap.empty){
+                msg.innerText = "E-MAIL JÁ CADASTRADO!";
+                return;
+            }
+
+            await addDoc(collection(db,"newsletter"),{
+                email,
+                data: serverTimestamp()
+            });
+
+            msg.innerText = "SUCESSO! BEM-VINDO.";
+            newsForm.reset();
+
+        }catch(err){
+            msg.innerText = "ERRO AO SALVAR.";
+        }finally{
+            btn.disabled = false;
+            setTimeout(()=>msg.innerText="",4000);
+        }
+    });
+}
+
+const iconMap = {
+"wi-fi":"fas fa-wifi",
+"chuveiro":"fas fa-shower",
+"energia":"fas fa-bolt",
+"fogueira":"fas fa-fire",
+"pet":"fas fa-dog",
+"cozinha":"fas fa-utensils",
+"segurança":"fas fa-shield-alt"
+};
+
+/* ================= CAMPINGS ================= */
+
+async function loadCampings(){
+    try{
+
+        const querySnapshot = await getDocs(collection(db,"campings"));
+        let todos = [];
+
+        querySnapshot.forEach((doc)=>{
+            const data = doc.data();
+
+            if(data.status === "ativo" && data.publicado === true){
+
+                // 🔥 NORMALIZAÇÃO (RESOLVE TODOS OS PROBLEMAS)
+                const normalizado = {
+    id: doc.id,
+    nome: data.nome || data.nomeCamping || "Camping sem nome",
+
+    cidade: data.cidade || data.Cidade || "", // 👈 NOVO
+
+    endereco: data.endereco || "",
+
+    desc: data.desc || data.descricao || "Explore...",
+    preco: data.preco || "0",
+    plano: data.plano || "basico",
+    telefone: data.telefone || "",
+    fotoPrincipal: data.fotoPrincipal || "",
+    estrutura: data.estrutura || [],
+    categorias: data.categorias || []
+};
+
+                // 🚫 BLOQUEIA CADASTRO QUEBRADO
+                if(!normalizado.nome) return;
+
+                todos.push(normalizado);
+            }
+        });
+
+        const filtrarPorCategoria = (lista, nomeCategoria)=>{
+            return lista.filter(c=>{
+                if(c.categorias && Array.isArray(c.categorias)){
+                    return c.categorias.some(cat =>
+                        String(cat).toLowerCase() === nomeCategoria.toLowerCase()
+                    );
+                }
+                return false;
+            });
+        };
+
+        const destaques = todos.filter(c =>
+            String(c.plano).toLowerCase().includes("anual")
+        );
+
+        const estruturados = filtrarPorCategoria(todos,"Estruturado");
+        const selvagens = filtrarPorCategoria(todos,"Selvagem");
+        const todosAlternados = [...todos].sort(()=>Math.random()-0.5);
+
+        renderSpecificGrid(destaques,'campingsGrid','btn-more-destaques','lista-destinos.html');
+        renderSpecificGrid(estruturados,'gridEstruturado','btn-more-estruturado','lista-destinos.html?cat=estruturado');
+        renderSpecificGrid(selvagens,'gridSelvagem','btn-more-selvagem','lista-destinos.html?cat=selvagem');
+        renderSpecificGrid(todosAlternados,'gridTodos','btn-more-todos','lista-destinos.html');
+
+    }catch(e){
+        console.error("Erro Firebase:",e);
+    }
+}
+
+/* ================= GRID ================= */
+
+function renderSpecificGrid(lista, elementId, btnId, linkUrl){
+
+const grid = document.getElementById(elementId);
+const btnMore = document.getElementById(btnId);
+
+if(!grid) return;
+
+grid.innerHTML = "";
+
+if(lista.length === 0){
+    grid.innerHTML = "<p class='col-span-full text-gray-400 font-bold uppercase text-[10px] py-10 text-center'>Em breve novos destinos aqui.</p>";
+    if(btnMore) btnMore.style.display = 'none';
+    return;
+}
+
+const isMobile = window.innerWidth < 768;
+const limite = isMobile ? 8 : 6;
+
+const itensParaExibir = lista.slice(0, limite);
+
+itensParaExibir.forEach(c=>{
+
+    const plano = String(c.plano).toLowerCase();
+
+    const isAnual = plano.includes("anual");
+    const isMensal = plano.includes("mensal");
+
+    let highlightClass = "border-t-4 border-[#f97316] shadow-lg";
+
+    if(isAnual){
+        highlightClass = "ring-2 ring-yellow-400 shadow-xl scale-[1.02] z-10";
+    }
+
+    if(isMensal){
+        highlightClass = "ring-2 ring-gray-300 shadow-lg";
+    }
+
+    let estruturaHtml = "";
+
+    if(c.estrutura && Array.isArray(c.estrutura)){
+        c.estrutura.slice(0,4).forEach(item=>{
+
+            const clean = item.toLowerCase();
+
+            const foundKey = Object.keys(iconMap)
+            .find(key=>clean.includes(key));
+
+            estruturaHtml += `
+            <span class="flex items-center">
+                <i class="${foundKey ? iconMap[foundKey] : 'fas fa-check'} mr-1 text-[#f97316]"></i>
+                ${item}
+            </span>`;
+        });
+    }
+
+    // 🔥 CORREÇÃO DO PREÇO (remove R$ duplicado)
+    let preco = String(c.preco || "").replace("R$","").trim();
+
+    grid.innerHTML += `
+    <div class="bg-white rounded-2xl overflow-hidden camp-card cursor-pointer relative transition-all ${highlightClass}" 
+    onclick="irParaDetalhes('${c.id}', '${c.plano}', '${c.telefone}', '${c.nome}')">
+
+        <div class="relative">
+
+            <img src="${c.fotoPrincipal || 'https://via.placeholder.com/400x250'}"
+            class="w-full h-56 object-cover">
+
+            <span class="absolute top-4 right-4 bg-[#f97316] text-white px-3 py-1 rounded-full text-[10px] font-bold shadow-md">
+                R$ ${preco}/noite
+            </span>
+
+            ${isAnual ? `
+            <span class="absolute top-4 left-4 bg-yellow-400 text-orange-900 px-3 py-1 rounded-md text-[9px] font-black uppercase shadow-lg">
+                <i class="fas fa-crown mr-1"></i> DESTAQUE
+            </span>` : ''}
+
+            ${!isAnual && isMensal ? `
+            <span class="absolute top-4 left-4 bg-gray-300 text-gray-800 px-3 py-1 rounded-md text-[9px] font-black uppercase shadow-lg">
+                <i class="fas fa-medal mr-1"></i> PREMIUM
+            </span>` : ''}
+
+        </div>
+
+        <div class="p-6">
+
+            <h4 class="text-lg font-bold text-[#333333] uppercase italic tracking-tighter mb-1">
+                ${c.nome}
+            </h4>
+
+            <p class="text-gray-500 text-[11px] mb-3 truncate">
+                <i class="fas fa-map-marker-alt text-red-500 mr-1"></i>
+                ${c.cidade || c.endereco || 'Localização'}
+            </p>
+
+            <div class="text-gray-500 text-sm mb-6 h-10 overflow-hidden italic leading-relaxed resumo-limite">
+                "${c.desc}"
+            </div>
+
+            <div class="flex flex-wrap border-t pt-4 gap-3 text-gray-400 text-[9px] font-bold uppercase">
+                ${estruturaHtml}
+            </div>
+
+        </div>
+
+    </div>`;
+});
+
+}
+
+/* ================= FILTRO ================= */
+
+window.filtrarCategoria = (cat, el)=>{
+
+document.querySelectorAll('.category-item')
+.forEach(e=>e.classList.remove('active'));
+
+if(el) el.classList.add('active');
+
+let termoParaUrl = cat.toLowerCase().trim()
+.normalize("NFD")
+.replace(/[\u0300-\u036f]/g,"");
+
+const dePara = {
+"pe na areia":"praia",
+"cachoeiras":"cachoeira",
+"todos":""
+};
+
+if(dePara[termoParaUrl] !== undefined){
+termoParaUrl = dePara[termoParaUrl];
+}
+
+if(termoParaUrl === ""){
+window.location.href = 'lista-destinos.html';
+}else{
+window.location.href = `lista-destinos.html?cat=${termoParaUrl}`;
+}
+};
+
+/* ================= DETALHES ================= */
+
+window.irParaDetalhes = (id, plano, tel, nome)=>{
+
+const p = String(plano || "").toLowerCase();
+
+// 👉 SE FOR MENSAL OU ANUAL → DETALHES
+if(p.includes("mensal") || p.includes("anual")){
+    window.location.href = `camping-detalhes.html?id=${id}`;
+    return;
+}
+
+// 👉 SE FOR BÁSICO → WHATSAPP
+const fone = String(tel || "").replace(/\D/g,'');
+
+if(!fone){
+    alert("Contato não disponível.");
+    return;
+}
+
+window.open(
+    `https://wa.me/${fone}?text=${encodeURIComponent('Olá! Vi o camping '+nome+' no Planeta Camping.')}`,
+    "_blank"
+);
+};
+
+loadCampings();
+
+/* ================= BANNER ================= */
+
+async function carregarBanner(){
+
+try{
+
+const snap = await getDocs(collection(db,"banners"));
+
+let banners = [];
+
+snap.forEach(doc=>{
+const d = doc.data();
+
+if(d.ativo){
+banners.push({
+id:doc.id,
+...d
+});
+}
+});
+
+if(banners.length === 0){
+container.innerHTML = `<p class="font-bold italic text-sm text-gray-500">Sem anúncios disponíveis</p>`;
+return;
+}
+
+banners.sort((a,b)=>(a.ordem??999)-(b.ordem??999));
+
+const banner = banners[0];
+
+const larguraTela = window.innerWidth;
+
+let imagem = "";
+
+if(larguraTela < 768){
+imagem = banner.imagemMobile || banner.imagemDesktop;
+}else{
+imagem = banner.imagemDesktop || banner.imagemMobile;
+}
+
+container.innerHTML = `
+<a href="${banner.link}" target="_blank" class="block w-full h-full">
+<img src="${imagem}" class="w-full h-full object-contain">
+</a>`;
+
+}catch(e){
+
+console.error("Erro banner:",e);
+
+container.innerHTML = `
+<p class="font-bold italic text-sm text-gray-500">
+Erro ao carregar anúncio
+</p>`;
+}
+}
+
+carregarBanner();
+
+</script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e6e788a4a11148acb41d8312a2dbe1b1&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+ </body>
+</html>

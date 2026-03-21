@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-br">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Diário de Camping</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap" rel="stylesheet">
+  <style>
+body{font-family:'Inter',sans-serif;background-color:#ffffff;}
+.font-black{font-weight:900;}
+</style>
+ </head>
+ <body class="bg-gray-50 text-[#333333] flex flex-col min-h-screen justify-center items-center p-6">
+  <div class="w-full max-w-md">
+   <div class="text-center mb-10">
+    <div class="inline-flex items-center justify-center w-16 h-16 bg-[#333333] rounded-2xl mb-4 shadow-xl border-b-4 border-orange-500">
+     <i class="fas fa-campground text-white text-2xl"></i>
+    </div>
+    <h1 class="text-3xl font-black uppercase italic tracking-tighter leading-none">Diário de <span class="text-orange-500">Camping</span></h1>
+   </div>
+   <div class="bg-white rounded-[40px] shadow-2xl border border-gray-100 overflow-hidden">
+    <div class="p-8 text-center bg-gray-50 border-b border-gray-100">
+     <p class="text-[#333333] text-[10px] font-black uppercase tracking-[0.3em] italic">Acesso ao Painel do Parceiro</p>
+    </div>
+    <form id="loginForm" class="p-10 space-y-8">
+     <div>
+      <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 italic"> Seu E-mail </label> <input type="email" id="email" required placeholder="exemplo@email.com" class="w-full p-4 rounded-2xl border border-gray-100 bg-gray-50 outline-none focus:border-orange-500 text-sm font-bold transition-all">
+     </div>
+     <div>
+      <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 italic"> Senha de Acesso </label>
+      <div class="relative">
+       <input type="password" id="senha" required placeholder="••••••••" class="w-full p-4 rounded-2xl border border-gray-100 bg-gray-50 outline-none focus:border-orange-500 text-sm font-bold transition-all">
+       <button type="button" id="toggleSenha" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"><i class="fas fa-eye"></i></button>
+      </div>
+      <p class="text-right mt-2"><a href="#" id="recuperarSenha" class="text-[10px] font-black text-gray-400 uppercase tracking-widest hover:text-orange-500 transition-all"> Esqueci minha senha </a></p>
+     </div>
+     <button type="submit" id="btnLogin" class="w-full bg-[#333333] text-white py-5 rounded-[20px] font-black hover:bg-orange-500 transition-all shadow-xl text-xs uppercase tracking-[0.2em] italic border-b-4 border-black hover:border-orange-700">Entrar no Painel</button>
+     <div class="pt-4 text-center">
+      <p class="text-[9px] text-gray-400 uppercase font-black tracking-widest leading-relaxed italic">Área restrita a parceiros homologados.
+       <br>
+       Seu acesso é monitorado por IP.</p>
+     </div>
+    </form>
+   </div>
+   <a href="index.html" class="block text-center mt-10 text-[10px] font-black text-gray-400 uppercase tracking-widest hover:text-orange-500 transition-all"> <i class="fas fa-arrow-left mr-2"></i> Voltar para o Portal </a>
+  </div>
+  <script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+getDoc
+} from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+
+
+const firebaseConfig={
+apiKey:"AIzaSyBb73ubcUHW6LXCeqsy5lHEAeNjX4_UxCg",
+authDomain:"campingbrasil-2b139.firebaseapp.com",
+projectId:"campingbrasil-2b139",
+storageBucket:"campingbrasil-2b139.firebasestorage.app",
+messagingSenderId:"750394857564",
+appId:"1:750394857564:web:0fe6b09045f1afef5a2e99"
+};
+
+
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+
+
+function senhaForte(s){
+
+return /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/.test(s);
+
+}
+
+
+
+document.getElementById('loginForm').onsubmit=async(e)=>{
+
+e.preventDefault();
+
+const email=document.getElementById('email').value.toLowerCase().trim();
+const senha=document.getElementById('senha').value;
+
+const btn=document.getElementById('btnLogin');
+
+if(!senhaForte(senha)){
+
+alert("Senha deve ter no mínimo 8 caracteres com letra maiúscula e número.");
+
+return;
+
+}
+
+btn.innerText="VERIFICANDO...";
+btn.disabled=true;
+
+try{
+
+const cred=await signInWithEmailAndPassword(auth,email,senha);
+
+const user=cred.user;
+
+const ref=doc(db,"parceiros",user.uid);
+
+const snap=await getDoc(ref);
+
+if(!snap.exists()){
+
+alert("Conta não encontrada.");
+btn.innerText="ENTRAR NO PAINEL";
+btn.disabled=false;
+return;
+
+}
+
+const dados=snap.data();
+
+if(dados.status!=="ativo"){
+
+alert("Sua conta ainda não foi liberada.");
+btn.innerText="ENTRAR NO PAINEL";
+btn.disabled=false;
+return;
+
+}
+
+localStorage.setItem("sessao_uid",user.uid);
+localStorage.setItem("sessao_email",user.email||"");
+localStorage.setItem("sessao_plano",dados.plano||"");
+
+// 🔥 NOVA LÓGICA DE REDIRECIONAMENTO
+const plano = String(dados.plano || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+ 
+console.log("Plano detectado:", plano);
+
+if (plano.includes("basico") || plano.includes("gratuito")) {
+
+    window.location.href = "cadastro-gratis.html";
+
+} else if (plano.includes("mensal") || plano.includes("anual")) {
+
+    window.location.href = "painel-parceiro.html";
+
+} else {
+
+    // fallback
+    window.location.href = "cadastro-gratis.html";
+}
+ 
+}catch(err){
+
+console.error(err);
+alert("Login inválido.");
+
+btn.innerText="ENTRAR NO PAINEL";
+btn.disabled=false;
+
+}
+
+};
+
+
+
+document.getElementById("recuperarSenha").onclick=async(e)=>{
+
+e.preventDefault();
+
+const email=document.getElementById("email").value;
+
+if(!email){
+
+alert("Digite seu email primeiro.");
+
+return;
+
+}
+
+try{
+
+await sendPasswordResetEmail(auth,email);
+
+alert("Email de recuperação enviado.");
+
+}catch(err){
+
+alert("Erro ao enviar email.");
+
+}
+
+};
+
+
+
+document.getElementById("toggleSenha").onclick=()=>{
+
+const input=document.getElementById("senha");
+
+input.type=input.type==="password"?"text":"password";
+
+};
+
+</script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;e6e788a4a11148acb41d8312a2dbe1b1&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+ </body>
+</html>

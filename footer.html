@@ -1,0 +1,70 @@
+<footer class="bg-gray-800 text-white pt-12 pb-4">
+    <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+            <h4 class="text-xl font-bold mb-4 text-green-400 font-sans">CampingBrasil</h4>
+            <p class="text-gray-400 text-sm">O maior portal de campismo da região. Conectando pessoas à natureza desde 2023.</p>
+        </div>
+        <div>
+            <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Links Úteis</h4>
+            <ul class="text-gray-400 space-y-2 text-sm">
+                <li><a href="sobre.html" class="hover:text-white transition">Sobre nós</a></li>
+                <li><a href="termos.html" class="hover:text-white transition">Termos de uso</a></li>
+                <li><a href="politica.html" class="hover:text-white transition">Política de Privacidade</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Para Donos</h4>
+            <ul class="text-gray-400 space-y-2 text-sm">
+                <li><a href="planos.html" class="hover:text-white transition">Cadastrar Local</a></li>
+                <li><a href="planos.html" class="hover:text-white transition">Planos de Publicidade</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4 class="font-bold mb-4 uppercase text-xs tracking-widest text-gray-300">Newsletter</h4>
+            <form id="form-newsletter" class="flex">
+                <input type="email" id="email-newsletter" required placeholder="Seu e-mail" class="p-2 rounded-l text-gray-800 w-full outline-none text-sm font-medium">
+                <button type="submit" class="bg-green-600 px-4 rounded-r hover:bg-green-700 transition font-bold text-xs">OK</button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="container mx-auto px-4 border-t border-gray-700 mt-8 pt-4 text-center">
+        <p class="text-gray-500 text-[9px] uppercase font-bold tracking-[0.2em] italic">
+            © 2026 CampingBrasil - Todos os direitos reservados.
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('form-newsletter').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailInput = document.getElementById('email-newsletter');
+            const email = emailInput.value.trim();
+            const btn = e.target.querySelector('button');
+            const originalText = btn.innerHTML;
+
+            if (!email) return;
+
+            // Bloqueia o botão para evitar cliques duplos
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+
+            // Salva na coleção 'newsletter' do seu Firebase
+            // db deve estar inicializado na página principal
+            const newsletterRef = firebase.database().ref('newsletter').push();
+            newsletterRef.set({
+                email: email,
+                data_inscricao: new Date().toISOString()
+            }).then(() => {
+                alert('✅ Inscrito com sucesso!');
+                emailInput.value = '';
+            }).catch((error) => {
+                console.error("Erro:", error);
+                alert('❌ Erro ao cadastrar.');
+            }).finally(() => {
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+            });
+        });
+    </script>
+</footer>

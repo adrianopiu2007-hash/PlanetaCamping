@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-br" xmlns="http://www.w3.org/1999/xhtml">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento e Aprovação | CampingBrasil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+ </head>
+ <body class="bg-gray-50 font-sans text-gray-800 flex flex-col min-h-screen">
+  <div id="header-placeholder"></div>
+  <script>
+    // Carrega o Header
+    fetch('header.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('header-placeholder').innerHTML = data;
+        })
+        .catch(error => console.error('Erro ao carregar o header:', error));
+</script>
+  <main class="container mx-auto py-16 px-4 flex-grow flex items-center justify-center">
+   <div class="bg-white p-8 md:p-12 rounded-3xl shadow-2xl max-w-2xl w-full text-center border border-gray-100">
+    <div class="mb-8">
+     <i class="fas fa-clock text-6xl text-orange-500 mb-4"></i>
+     <h2 class="text-3xl font-black uppercase tracking-tighter">Aguardando Aprovação</h2>
+     <p class="text-gray-500 mt-2">Sua conta foi criada com sucesso, mas este plano exige ativação manual.</p>
+    </div>
+    <div class="bg-gray-50 p-6 rounded-2xl mb-8 border border-dashed border-gray-300">
+     <h3 class="font-bold text-lg mb-4 text-gray-700">Pague via PIX para liberar agora:</h3>
+     <div class="bg-white p-4 rounded-xl shadow-sm mb-4 select-all cursor-pointer border border-green-200">
+      <p class="text-xs text-gray-400 uppercase font-bold mb-1">Chave PIX (E-mail)</p>
+      <p class="text-lg font-mono font-bold text-green-700">contato@campingbrasil.com.br</p>
+     </div>
+     <p class="text-sm text-gray-600 italic">Após o pagamento, envie o comprovante para nosso WhatsApp.</p>
+    </div>
+    <div class="space-y-4">
+     <a href="https://wa.me/5547999999999?text=Envio+do+comprovante+do+plano" class="flex items-center justify-center w-full bg-green-500 text-white py-4 rounded-2xl font-bold text-lg hover:bg-green-600 transition shadow-lg"> <i class="fab fa-whatsapp mr-2 text-2xl"></i> ENVIAR COMPROVANTE </a> <a href="index.html" class="block text-gray-400 font-bold hover:text-gray-600 transition text-sm uppercase">Voltar ao início</a>
+    </div>
+   </div>
+  </main>
+  <footer class="bg-gray-800 text-white py-12">
+   <div class="container mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div>
+     <h4 class="text-xl font-bold mb-4 text-green-400 font-sans">CampingBrasil</h4>
+     <p class="text-gray-400 text-sm">O maior portal de campismo da região. Conectando pessoas à natureza desde 2023.</p>
+    </div>
+    <div>
+     <h4 class="font-bold mb-4 uppercase text-sm">Links Úteis</h4>
+     <ul class="text-gray-400 space-y-2 text-sm">
+      <li>Sobre nós</li>
+      <li>Termos de uso</li>
+      <li>Política de Privacidade</li>
+     </ul>
+    </div>
+    <div>
+     <h4 class="font-bold mb-4 uppercase text-sm">Para Donos de Camping</h4>
+     <ul class="text-gray-400 space-y-2 text-sm">
+      <li>Cadastrar Local</li>
+      <li>Planos de Publicidade</li>
+     </ul>
+    </div>
+    <div>
+     <h4 class="font-bold mb-4 uppercase text-sm">Newsletter</h4>
+     <div class="flex mt-2">
+      <input type="email" placeholder="Seu e-mail" class="p-2 rounded-l text-gray-800 w-full outline-none text-sm">
+      <button class="bg-green-600 p-2 rounded-r font-bold text-xs uppercase text-white">OK</button>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>Documento sem título</title> 
+ </body>
+</html>
